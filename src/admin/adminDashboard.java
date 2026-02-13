@@ -1,5 +1,7 @@
 package admin;
 
+import java.awt.Color;
+
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +20,8 @@ public class adminDashboard extends javax.swing.JFrame {
     public adminDashboard() {
         initComponents();
     }
-
+    Color navcolor = new Color (254,89,0);
+    Color bodycolor = new Color (129,129,129);
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -29,147 +32,292 @@ public class adminDashboard extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jPanel2 = new javax.swing.JPanel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jLabel9 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        so = new javax.swing.JLabel();
+        order = new javax.swing.JLabel();
+        customer = new javax.swing.JLabel();
+        report1 = new javax.swing.JLabel();
+        to1 = new javax.swing.JLabel();
+        user2 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
-        jLabel11 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        status = new javax.swing.JLabel();
+        id1 = new javax.swing.JLabel();
+        name = new javax.swing.JLabel();
+        username = new javax.swing.JLabel();
+        name2 = new javax.swing.JLabel();
+        id2 = new javax.swing.JLabel();
+        jPanel9 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        usn = new javax.swing.JLabel();
+        us2 = new javax.swing.JLabel();
+        email1 = new javax.swing.JLabel();
+        email2 = new javax.swing.JLabel();
+        type2 = new javax.swing.JLabel();
+        status1 = new javax.swing.JLabel();
+        stat4 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
-        jLabel12 = new javax.swing.JLabel();
+        user1 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jPanel8 = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(255, 174, 52));
+        jPanel1.setBackground(new java.awt.Color(0, 0, 0));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(62, 117, 223));
+        jLabel6.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel6.setFont(new java.awt.Font("Constantia", 1, 48)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setText("PAWCARE STORE");
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 30, 920, -1));
+
+        jPanel2.setBackground(new java.awt.Color(254, 89, 0));
         jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel3.setBackground(new java.awt.Color(255, 174, 52));
+        so.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        so.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        so.setText("SALES OVERVIEW");
+        jPanel2.add(so, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 280, -1));
+
+        order.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        order.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        order.setText("ORDERS");
+        jPanel2.add(order, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 380, 220, 30));
+
+        customer.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        customer.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        customer.setText("CUSTOMER");
+        jPanel2.add(customer, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 450, 220, -1));
+
+        report1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        report1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        report1.setText("REPORTS");
+        jPanel2.add(report1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 520, 220, -1));
+
+        to1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        to1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        to1.setText("TOTAL SALES");
+        jPanel2.add(to1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 220, 20));
+
+        user2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        user2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        user2.setText("USERS");
+        user2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                user2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                user2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                user2MouseExited(evt);
+            }
+        });
+        jPanel2.add(user2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 580, 220, -1));
+
+        jLabel10.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel10.setText("ADMIN DASHBOARD");
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 280, -1));
+
+        jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel13.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icons8-profile-100.png"))); // NOI18N
+        jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 280, -1));
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 280, 730));
+
+        jPanel3.setBackground(new java.awt.Color(255, 153, 51));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("USERNAME");
-        jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 160, 10));
+        status.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        status.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        status.setText("TYPE:");
+        jPanel3.add(status, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 220, 90, -1));
 
-        jPanel2.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 120, 160, 30));
+        id1.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        id1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        id1.setText("ACCOUNT ID: ");
+        jPanel3.add(id1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 180, -1));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icons8-profile-100.png"))); // NOI18N
-        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 20, 100, 90));
+        name.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        name.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        name.setText("NAME: ");
+        jPanel3.add(name, new org.netbeans.lib.awtextra.AbsoluteConstraints(-20, 90, 180, -1));
 
-        jLabel3.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        username.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        username.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        username.setText("USERNAME: ");
+        jPanel3.add(username, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 130, 180, -1));
+        jPanel3.add(name2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 90, 270, 20));
+
+        id2.setBackground(new java.awt.Color(0, 0, 0));
+        jPanel3.add(id2, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 60, 270, 20));
+
+        jPanel9.setBackground(new java.awt.Color(254, 89, 0));
+        jPanel9.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("REPORTS");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 410, 250, -1));
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icons8-profile-100.png"))); // NOI18N
+        jPanel9.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 250, -1));
+        jPanel9.add(usn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 250, 20));
 
-        jLabel4.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("HOME");
-        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 250, -1));
+        jPanel3.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 250, 260));
+        jPanel3.add(us2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 130, 270, 20));
 
-        jLabel5.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel5.setText("PRODUCTS");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 250, -1));
+        email1.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        email1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        email1.setText("EMAIL: ");
+        jPanel3.add(email1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 160, 90, -1));
+        jPanel3.add(email2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 160, 270, 20));
+        jPanel3.add(type2, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 220, 270, 20));
 
-        jLabel6.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("TOTAL CUSTOMER");
-        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 370, 250, -1));
+        status1.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        status1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        status1.setText("STATUS:");
+        jPanel3.add(status1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 190, 90, -1));
+        jPanel3.add(stat4, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 190, 270, 20));
 
-        jLabel7.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 100, 920, 260));
+
+        jPanel4.setBackground(new java.awt.Color(254, 89, 0));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/saless.png"))); // NOI18N
+        jPanel4.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(76, 61, -1, -1));
+
+        jLabel7.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setText("ORDERS");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 290, 250, -1));
+        jLabel7.setText("TOTAL SALES");
+        jPanel4.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 16, 240, -1));
 
-        jLabel8.setFont(new java.awt.Font("Century Gothic", 1, 18)); // NOI18N
-        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel8.setText("TOTAL SALES");
-        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, 250, -1));
+        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 440, 240, 190));
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 250, 600));
-
-        jPanel5.setBackground(new java.awt.Color(62, 117, 223));
+        jPanel5.setBackground(new java.awt.Color(254, 89, 0));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/customer.png"))); // NOI18N
+        jPanel5.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 56, -1, -1));
+
+        jLabel8.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel8.setText("CUSTOMER");
+        jPanel5.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(71, 16, -1, -1));
+
+        jPanel1.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 440, 240, 190));
+
+        jPanel6.setBackground(new java.awt.Color(254, 89, 0));
+        jPanel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel6MouseEntered(evt);
+            }
+        });
+        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        user1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        user1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        user1.setText("LOGOUT");
+        user1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                user1MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                user1MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                user1MouseExited(evt);
+            }
+        });
+        jPanel6.add(user1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 210, -1));
+
+        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 670, 210, 40));
+
+        jPanel7.setBackground(new java.awt.Color(254, 89, 0));
+        jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icons8-order-96.png"))); // NOI18N
+        jPanel7.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(79, 69, -1, -1));
+
+        jLabel9.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/users.png"))); // NOI18N
-        jPanel5.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 28, 200, -1));
+        jLabel9.setText("ORDERS");
+        jPanel7.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 16, 240, -1));
 
-        jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/users.png"))); // NOI18N
-        jPanel5.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 28, 200, -1));
+        jPanel8.setBackground(new java.awt.Color(254, 89, 0));
+        jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/users.png"))); // NOI18N
-        jPanel5.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(2, 28, 200, -1));
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icons8-order-96.png"))); // NOI18N
+        jPanel8.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(79, 69, -1, -1));
 
-        jPanel1.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 160, 200, 170));
+        jLabel12.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel12.setText("ORDERS");
+        jPanel8.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 16, 240, -1));
 
-        jPanel6.setBackground(new java.awt.Color(62, 117, 223));
+        jPanel7.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 440, 240, 190));
 
-        jLabel12.setText("jLabel12");
-
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(78, 78, 78)
-                .addComponent(jLabel12)
-                .addContainerGap(82, Short.MAX_VALUE))
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addComponent(jLabel12)
-                .addContainerGap(126, Short.MAX_VALUE))
-        );
-
-        jPanel1.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 160, -1, -1));
-
-        jPanel7.setBackground(new java.awt.Color(62, 117, 223));
-
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 200, Short.MAX_VALUE)
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 170, Short.MAX_VALUE)
-        );
-
-        jPanel1.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 160, -1, -1));
+        jPanel1.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 440, 240, 190));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1029, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1200, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 730, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void user1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_user1MouseClicked
+        userTable us = new userTable();
+        us.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_user1MouseClicked
+
+    private void user1MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_user1MouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_user1MouseEntered
+
+    private void user1MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_user1MouseExited
+        // TODO add your handling code here:
+    }//GEN-LAST:event_user1MouseExited
+
+    private void user2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_user2MouseClicked
+        userTable us = new userTable();
+        us.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_user2MouseClicked
+
+    private void user2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_user2MouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_user2MouseEntered
+
+    private void user2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_user2MouseExited
+        // TODO add your handling code here:
+    }//GEN-LAST:event_user2MouseExited
+
+    private void jPanel6MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel6MouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jPanel6MouseEntered
 
     /**
      * @param args the command line arguments
@@ -210,10 +358,15 @@ public class adminDashboard extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel customer;
+    private javax.swing.JLabel email1;
+    private javax.swing.JLabel email2;
+    private javax.swing.JLabel id1;
+    private javax.swing.JLabel id2;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -225,8 +378,26 @@ public class adminDashboard extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
+    private javax.swing.JLabel name;
+    private javax.swing.JLabel name2;
+    private javax.swing.JLabel order;
+    private javax.swing.JLabel report1;
+    private javax.swing.JLabel so;
+    private javax.swing.JLabel stat4;
+    private javax.swing.JLabel status;
+    private javax.swing.JLabel status1;
+    private javax.swing.JLabel to1;
+    private javax.swing.JLabel type2;
+    private javax.swing.JLabel us2;
+    private javax.swing.JLabel user1;
+    private javax.swing.JLabel user2;
+    private javax.swing.JLabel username;
+    private javax.swing.JLabel usn;
     // End of variables declaration//GEN-END:variables
 }

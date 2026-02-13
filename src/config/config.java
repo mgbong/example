@@ -6,6 +6,8 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import javax.swing.JTable;
 import net.proteanit.sql.DbUtils;
 
 
@@ -65,4 +67,9 @@ public class config {
         System.out.println("Error displaying data: " + e.getMessage());
     }
 }
+    public ResultSet getData(String sql) throws SQLException {
+        Connection conn = connectDB();
+        Statement stmt = conn.createStatement();
+        return stmt.executeQuery(sql);
+    }
 }
