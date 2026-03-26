@@ -1,21 +1,72 @@
-
 package admin;
 
 import config.config;
+import customer.customerDashboard;
+import faqs.about;
+import faqs.faqsDashboard;
+import java.awt.Color;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+import javax.swing.table.TableModel;
+import main.landingform;
+import main.loginForm;
+import shop.shop;
+import net.proteanit.sql.DbUtils;
+import session.session;
 
 public class userTable extends javax.swing.JFrame {
+
+    private session userSession;
 
     /**
      * Creates new form userTable
      */
     public userTable() {
         initComponents();
+        displayData();
+        userSession = session.getInstance();
 
-    config db = new config();
-    db.displayData("SELECT id, name, username, email, type FROM users",user);
-        
+        if (!userSession.isLoggedIn()) {
+            JOptionPane.showMessageDialog(this, "You must login first!", "Access Denied", JOptionPane.ERROR_MESSAGE);
+
+            new loginForm().setVisible(true);
+            this.dispose();
+            return;
+        }
+        loadAdminData();
     }
 
+    private void loadAdminData() {
+        usn12.setText(userSession.getUsername());
+
+        System.out.println("Admin session loaded: " + userSession.toString());
+    }
+
+    private void returnToLogin() {
+        new loginForm().setVisible(true);
+        this.dispose();
+    }
+
+    public void displayData() {
+        displayData("");
+    }
+
+    public void displayData(String search) {
+        config conn = new config();
+        if (search.isEmpty()) {
+            user.setModel(conn.getTableData("SELECT * FROM users"));
+        } else {
+            user.setModel(conn.getTableData("SELECT * FROM users WHERE name LIKE '%" + search + "%' OR username LIKE '%" + search + "%' OR email LIKE '%" + search + "%'"));
+        }
+    }
+
+    Color navcolor = new Color(128, 70, 134);
+    Color navcol = new Color(208, 176, 211);
+    Color bodycol = new Color(255, 255, 255);
+    Color panel = new Color(196, 132, 202);
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,176 +79,188 @@ public class userTable extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        report = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        to = new javax.swing.JLabel();
-        order = new javax.swing.JLabel();
-        customer = new javax.swing.JLabel();
-        report1 = new javax.swing.JLabel();
-        so2 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        so = new javax.swing.JLabel();
-        add = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jPanel14 = new javax.swing.JPanel();
-        jPanel16 = new javax.swing.JPanel();
-        jPanel21 = new javax.swing.JPanel();
-        update4 = new javax.swing.JLabel();
-        update = new javax.swing.JLabel();
-        jPanel17 = new javax.swing.JPanel();
+        addpanel = new javax.swing.JPanel();
+        add1 = new javax.swing.JLabel();
+        editpanel = new javax.swing.JPanel();
+        edit = new javax.swing.JLabel();
+        deletepanel = new javax.swing.JPanel();
+        delete = new javax.swing.JLabel();
+        refreshpanel = new javax.swing.JPanel();
         refresh = new javax.swing.JLabel();
-        jPanel18 = new javax.swing.JPanel();
-        jPanel19 = new javax.swing.JPanel();
-        update3 = new javax.swing.JLabel();
-        update6 = new javax.swing.JLabel();
+        searchpanel = new javax.swing.JPanel();
+        search1 = new javax.swing.JLabel();
+        search = new javax.swing.JTextField();
         jScrollPane1 = new javax.swing.JScrollPane();
         user = new javax.swing.JTable();
+        navpanel = new javax.swing.JPanel();
+        userpanel = new javax.swing.JPanel();
+        userlabel = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        dashpanel = new javax.swing.JPanel();
+        dashlabel = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        salespanel = new javax.swing.JPanel();
+        prodlabel = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        orderpanel = new javax.swing.JPanel();
+        orderlabel = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        reportpanel = new javax.swing.JPanel();
+        reportlabel = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        customerpanel = new javax.swing.JPanel();
+        customerlabel = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        usn12 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        logout = new javax.swing.JPanel();
+        jLabel24 = new javax.swing.JLabel();
+        navpanel3 = new javax.swing.JPanel();
+        caption2 = new javax.swing.JLabel();
+        account2 = new javax.swing.JLabel();
+        homepanel2 = new javax.swing.JPanel();
+        home2 = new javax.swing.JLabel();
+        shoppanel2 = new javax.swing.JPanel();
+        shop2 = new javax.swing.JLabel();
+        faqpanel2 = new javax.swing.JPanel();
+        faqs4 = new javax.swing.JLabel();
+        aboutpanel2 = new javax.swing.JPanel();
+        faqs5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(0, 0, 0));
+        jPanel1.setBackground(new java.awt.Color(208, 176, 211));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel6.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel6.setBackground(new java.awt.Color(0, 0, 0));
         jLabel6.setFont(new java.awt.Font("Constantia", 1, 48)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("PAWCARE STORE");
-        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 30, 920, -1));
+        jLabel6.setText("USERS");
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 130, 920, -1));
 
-        jPanel2.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icons8-profile-100.png"))); // NOI18N
-        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 280, -1));
-
-        report.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        report.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        report.setText("USERS");
-        jPanel2.add(report, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 580, 220, -1));
-
-        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("ADMIN DASHBOARD");
-        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 280, -1));
-
-        to.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        to.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        to.setText("TOTAL SALES");
-        jPanel2.add(to, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 220, 20));
-
-        order.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        order.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        order.setText("ORDERS");
-        jPanel2.add(order, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 380, 220, 30));
-
-        customer.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        customer.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        customer.setText("CUSTOMER");
-        jPanel2.add(customer, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 450, 220, -1));
-
-        report1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        report1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        report1.setText("REPORTS");
-        jPanel2.add(report1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 520, 220, -1));
-
-        so2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        so2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        so2.setText("SALES OVERVIEW");
-        jPanel2.add(so2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 280, -1));
-
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 280, 730));
-
-        jPanel3.setBackground(new java.awt.Color(254, 89, 0));
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1200, Short.MAX_VALUE)
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 20, Short.MAX_VALUE)
-        );
-
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 100, 1200, 20));
-
-        jPanel4.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        so.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        so.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        so.setText("ADD");
-        jPanel4.add(so, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 280, -1));
-
-        add.setText("ADD");
-        jPanel4.add(add, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 10, -1, -1));
-
-        jPanel1.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 140, 130, 40));
-
-        jPanel5.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jPanel14.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel14.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        jPanel5.add(jPanel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 140, 120, 40));
-
-        jPanel16.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel16.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jPanel21.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel21.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        jPanel16.add(jPanel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 140, 120, 40));
-
-        update4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        update4.setText("DELETE");
-        jPanel16.add(update4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
-
-        jPanel5.add(jPanel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 140, 120, 40));
-
-        update.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        update.setText("DELETE");
-        jPanel5.add(update, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
-
-        jPanel1.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 140, 120, 40));
-
-        jPanel17.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel17.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        refresh.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        refresh.setText("REFRESH");
-        refresh.addMouseListener(new java.awt.event.MouseAdapter() {
+        addpanel.setBackground(new java.awt.Color(196, 132, 202));
+        addpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
+        addpanel.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                refreshMouseClicked(evt);
+                addpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                addpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                addpanelMouseExited(evt);
             }
         });
-        jPanel17.add(refresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
+        addpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.add(jPanel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(950, 140, 120, 40));
+        add1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        add1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        add1.setText("ADD");
+        addpanel.add(add1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
 
-        jPanel18.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel18.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel1.add(addpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 200, 120, 40));
 
-        jPanel19.setBackground(new java.awt.Color(254, 89, 0));
-        jPanel19.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        jPanel18.add(jPanel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 140, 120, 40));
+        editpanel.setBackground(new java.awt.Color(196, 132, 202));
+        editpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
+        editpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                editpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                editpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                editpanelMouseExited(evt);
+            }
+        });
+        editpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        update3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        update3.setText("UPDATE");
-        jPanel18.add(update3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
+        edit.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        edit.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        edit.setText("EDIT");
+        editpanel.add(edit, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
 
-        jPanel1.add(jPanel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 140, 120, 40));
+        jPanel1.add(editpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 200, 120, 40));
 
-        update6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        update6.setText("UPDATE");
-        jPanel1.add(update6, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 180, 120, 36));
+        deletepanel.setBackground(new java.awt.Color(196, 132, 202));
+        deletepanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
+        deletepanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                deletepanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                deletepanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                deletepanelMouseExited(evt);
+            }
+        });
+        deletepanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        user.setBackground(new java.awt.Color(153, 153, 153));
+        delete.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        delete.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        delete.setText("DELETE");
+        deletepanel.add(delete, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
+
+        jPanel1.add(deletepanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 200, 120, 40));
+
+        refreshpanel.setBackground(new java.awt.Color(196, 132, 202));
+        refreshpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
+        refreshpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                refreshpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                refreshpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                refreshpanelMouseExited(evt);
+            }
+        });
+        refreshpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        refresh.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        refresh.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        refresh.setText("REFRESH");
+        refreshpanel.add(refresh, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 36));
+
+        jPanel1.add(refreshpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 200, 120, 40));
+
+        searchpanel.setBackground(new java.awt.Color(196, 132, 202));
+        searchpanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 2));
+        searchpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                searchpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                searchpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                searchpanelMouseExited(evt);
+            }
+        });
+        searchpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        search1.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        search1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        search1.setText("SEARCH");
+        searchpanel.add(search1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, 40));
+
+        jPanel1.add(searchpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(1090, 200, 90, 40));
+
+        search.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255), 3));
+        search.setOpaque(false);
+        search.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                searchMouseClicked(evt);
+            }
+        });
+        jPanel1.add(search, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 200, 230, 40));
+
+        user.setAutoCreateRowSorter(true);
+        user.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         user.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -206,9 +269,309 @@ public class userTable extends javax.swing.JFrame {
 
             }
         ));
+        user.setSelectionBackground(new java.awt.Color(208, 176, 211));
         jScrollPane1.setViewportView(user);
+        user.getAccessibleContext().setAccessibleDescription("");
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 250, 710, 350));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 310, 860, 350));
+
+        navpanel.setBackground(new java.awt.Color(128, 70, 134));
+        navpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        userpanel.setBackground(new java.awt.Color(128, 70, 134));
+        userpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                userpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                userpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                userpanelMouseExited(evt);
+            }
+        });
+        userpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        userlabel.setBackground(new java.awt.Color(254, 89, 0));
+        userlabel.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        userlabel.setForeground(new java.awt.Color(255, 255, 255));
+        userlabel.setText("USERS");
+        userpanel.add(userlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 210, -1));
+
+        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/user.png"))); // NOI18N
+        userpanel.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        navpanel.add(userpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 520, 280, 60));
+
+        dashpanel.setBackground(new java.awt.Color(128, 70, 134));
+        dashpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                dashpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                dashpanelMouseExited(evt);
+            }
+        });
+        dashpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        dashlabel.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        dashlabel.setForeground(new java.awt.Color(255, 255, 255));
+        dashlabel.setText("DASHBOARD");
+        dashpanel.add(dashlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 210, -1));
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/dash.png"))); // NOI18N
+        dashpanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        navpanel.add(dashpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 180, 280, 60));
+
+        salespanel.setBackground(new java.awt.Color(128, 70, 134));
+        salespanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                salespanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                salespanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                salespanelMouseExited(evt);
+            }
+        });
+        salespanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        prodlabel.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        prodlabel.setForeground(new java.awt.Color(255, 255, 255));
+        prodlabel.setText("PRODUCTS");
+        salespanel.add(prodlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(72, 20, 210, -1));
+
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/sales.png"))); // NOI18N
+        salespanel.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, 20));
+
+        navpanel.add(salespanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 240, 280, 60));
+
+        orderpanel.setBackground(new java.awt.Color(128, 70, 134));
+        orderpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                orderpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                orderpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                orderpanelMouseExited(evt);
+            }
+        });
+        orderpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        orderlabel.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        orderlabel.setForeground(new java.awt.Color(255, 255, 255));
+        orderlabel.setText("ORDERS");
+        orderpanel.add(orderlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(71, 20, 210, -1));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/order.png"))); // NOI18N
+        orderpanel.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        navpanel.add(orderpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 280, 60));
+
+        reportpanel.setBackground(new java.awt.Color(128, 70, 134));
+        reportpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                reportpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                reportpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                reportpanelMouseExited(evt);
+            }
+        });
+        reportpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        reportlabel.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        reportlabel.setForeground(new java.awt.Color(255, 255, 255));
+        reportlabel.setText("REPORTS");
+        reportpanel.add(reportlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(69, 20, 210, -1));
+
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/report.png"))); // NOI18N
+        reportpanel.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        navpanel.add(reportpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 460, 280, 60));
+
+        customerpanel.setBackground(new java.awt.Color(128, 70, 134));
+        customerpanel.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                customerpanelMouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                customerpanelMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                customerpanelMouseExited(evt);
+            }
+        });
+        customerpanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        customerlabel.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        customerlabel.setForeground(new java.awt.Color(255, 255, 255));
+        customerlabel.setText("CUSTOMER");
+        customerpanel.add(customerlabel, new org.netbeans.lib.awtextra.AbsoluteConstraints(73, 20, 210, -1));
+
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/customer.png"))); // NOI18N
+        customerpanel.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        navpanel.add(customerpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 400, 280, 60));
+
+        jLabel16.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel16.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel16.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel16.setText("Main");
+        navpanel.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 160, -1, -1));
+
+        jLabel19.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel19.setText("Manage");
+        navpanel.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, -1, -1));
+
+        usn12.setBackground(new java.awt.Color(255, 255, 255));
+        usn12.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        usn12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        navpanel.add(usn12, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 110, 100, 20));
+
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/icon9.png"))); // NOI18N
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel2MouseClicked(evt);
+            }
+        });
+        navpanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 280, 90));
+
+        logout.setBackground(new java.awt.Color(51, 51, 51));
+        logout.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        logout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                logoutMouseClicked(evt);
+            }
+        });
+        logout.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel24.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel24.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel24.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel24.setText("LOGOUT");
+        logout.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, 30));
+
+        navpanel.add(logout, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 580, 90, 30));
+
+        jPanel1.add(navpanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 110, 280, 620));
+
+        navpanel3.setBackground(new java.awt.Color(255, 255, 255));
+        navpanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        caption2.setBackground(new java.awt.Color(254, 89, 0));
+        caption2.setFont(new java.awt.Font("Edwardian Script ITC", 1, 48)); // NOI18N
+        caption2.setForeground(new java.awt.Color(128, 70, 134));
+        caption2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        caption2.setText("Pawradise");
+        navpanel3.add(caption2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 10, 1200, -1));
+
+        account2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/acc.png"))); // NOI18N
+        account2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                account2MouseClicked(evt);
+            }
+        });
+        navpanel3.add(account2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 40, -1, -1));
+
+        homepanel2.setBackground(new java.awt.Color(255, 255, 255));
+        homepanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                homepanel2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                homepanel2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                homepanel2MouseExited(evt);
+            }
+        });
+        homepanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        home2.setBackground(new java.awt.Color(255, 255, 255));
+        home2.setFont(new java.awt.Font("Gabriola", 1, 24)); // NOI18N
+        home2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        home2.setText("HOME");
+        homepanel2.add(home2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, -1));
+
+        navpanel3.add(homepanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 60, 90, 40));
+
+        shoppanel2.setBackground(new java.awt.Color(255, 255, 255));
+        shoppanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                shoppanel2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                shoppanel2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                shoppanel2MouseExited(evt);
+            }
+        });
+        shoppanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        shop2.setBackground(new java.awt.Color(255, 255, 255));
+        shop2.setFont(new java.awt.Font("Gabriola", 1, 24)); // NOI18N
+        shop2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        shop2.setText("SHOP");
+        shoppanel2.add(shop2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, -1));
+
+        navpanel3.add(shoppanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 60, 90, 40));
+
+        faqpanel2.setBackground(new java.awt.Color(255, 255, 255));
+        faqpanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                faqpanel2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                faqpanel2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                faqpanel2MouseExited(evt);
+            }
+        });
+        faqpanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        faqs4.setBackground(new java.awt.Color(255, 255, 255));
+        faqs4.setFont(new java.awt.Font("Gabriola", 1, 24)); // NOI18N
+        faqs4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        faqs4.setText("FAQS");
+        faqpanel2.add(faqs4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, -1));
+
+        navpanel3.add(faqpanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 60, 90, 40));
+
+        aboutpanel2.setBackground(new java.awt.Color(255, 255, 255));
+        aboutpanel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                aboutpanel2MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                aboutpanel2MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                aboutpanel2MouseExited(evt);
+            }
+        });
+        aboutpanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        faqs5.setBackground(new java.awt.Color(255, 255, 255));
+        faqs5.setFont(new java.awt.Font("Gabriola", 1, 24)); // NOI18N
+        faqs5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        faqs5.setText("ABOUT");
+        aboutpanel2.add(faqs5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, -1));
+
+        navpanel3.add(aboutpanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 60, -1, 40));
+
+        jPanel1.add(navpanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, 110));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -225,10 +588,301 @@ public class userTable extends javax.swing.JFrame {
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void refreshMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_refreshMouseClicked
-        config db = new config();
-        db.displayData("SELECT id, name, username, email, type FROM users",user);
-    }//GEN-LAST:event_refreshMouseClicked
+    private void searchpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_searchpanelMouseClicked
+        String keyword = search.getText().trim();
+        displayData(keyword);
+    }//GEN-LAST:event_searchpanelMouseClicked
+
+    private void addpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addpanelMouseEntered
+        addpanel.setBackground(navcolor);
+    }//GEN-LAST:event_addpanelMouseEntered
+
+    private void refreshpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_refreshpanelMouseEntered
+        refreshpanel.setBackground(navcolor);
+    }//GEN-LAST:event_refreshpanelMouseEntered
+
+    private void searchpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_searchpanelMouseEntered
+        searchpanel.setBackground(navcolor);
+    }//GEN-LAST:event_searchpanelMouseEntered
+
+    private void addpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addpanelMouseExited
+        addpanel.setBackground(panel);
+    }//GEN-LAST:event_addpanelMouseExited
+
+    private void refreshpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_refreshpanelMouseExited
+        refreshpanel.setBackground(panel);
+    }//GEN-LAST:event_refreshpanelMouseExited
+
+    private void searchpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_searchpanelMouseExited
+        searchpanel.setBackground(panel);
+    }//GEN-LAST:event_searchpanelMouseExited
+
+    private void deletepanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_deletepanelMouseEntered
+        deletepanel.setBackground(navcolor);
+    }//GEN-LAST:event_deletepanelMouseEntered
+
+    private void deletepanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_deletepanelMouseExited
+        deletepanel.setBackground(panel);
+    }//GEN-LAST:event_deletepanelMouseExited
+
+    private void refreshpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_refreshpanelMouseClicked
+        displayData();
+    }//GEN-LAST:event_refreshpanelMouseClicked
+
+    private void addpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_addpanelMouseClicked
+        addDashboard ad = new addDashboard();
+        ad.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_addpanelMouseClicked
+
+    private void editpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_editpanelMouseClicked
+        int rowindex = user.getSelectedRow();
+        if (rowindex < 0) {
+            JOptionPane.showMessageDialog(null, "Please Select an Item!");
+        } else {
+            TableModel model = user.getModel();
+            editDashboard ad = new editDashboard();
+            ad.setVisible(true);
+            ad.id.setText("" + model.getValueAt(rowindex, 0));
+            ad.name.setText("" + model.getValueAt(rowindex, 1));
+            ad.uname.setText("" + model.getValueAt(rowindex, 2));
+            ad.email.setText("" + model.getValueAt(rowindex, 3).toString());
+
+            ad.type = model.getValueAt(rowindex, 4).toString();
+
+            String ty = model.getValueAt(rowindex, 4).toString();
+
+            if (ty.equals("Admin")) {
+                ad.admin.setSelected(true);
+            }
+
+            if (ty.equals("Staff")) {
+                ad.staff.setSelected(true);
+            }
+
+            ad.status.setSelectedItem(model.getValueAt(rowindex, 5));
+            JFrame mainFrame = (JFrame) SwingUtilities.getWindowAncestor(this);
+            mainFrame.dispose();
+        }
+    }//GEN-LAST:event_editpanelMouseClicked
+
+    private void editpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_editpanelMouseEntered
+        editpanel.setBackground(navcolor);
+    }//GEN-LAST:event_editpanelMouseEntered
+
+    private void editpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_editpanelMouseExited
+        editpanel.setBackground(panel);
+    }//GEN-LAST:event_editpanelMouseExited
+
+    private void deletepanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_deletepanelMouseClicked
+        int rowIndex = user.getSelectedRow();
+        if (rowIndex < 0) {
+            JOptionPane.showMessageDialog(null, "Please select data first from the table!");
+        } else {
+            TableModel model = user.getModel();
+            Object value = model.getValueAt(rowIndex, 0);
+            String id = value.toString();
+            int a = JOptionPane.showConfirmDialog(null, "Are you sure to delete ID: " + id);
+            if (a == JOptionPane.YES_OPTION) {
+                config con = new config();
+                int accid = Integer.parseInt(id);
+                con.deleteData(accid, "users");
+                displayData();
+            }
+        }
+    }//GEN-LAST:event_deletepanelMouseClicked
+
+    private void searchMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_searchMouseClicked
+        displayData(search.getText().trim());
+    }//GEN-LAST:event_searchMouseClicked
+
+    private void userpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_userpanelMouseClicked
+        userTable us = new userTable();
+        us.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_userpanelMouseClicked
+
+    private void userpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_userpanelMouseEntered
+        userpanel.setBackground(navcol);
+    }//GEN-LAST:event_userpanelMouseEntered
+
+    private void userpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_userpanelMouseExited
+        userpanel.setBackground(navcolor);
+    }//GEN-LAST:event_userpanelMouseExited
+
+    private void dashpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_dashpanelMouseEntered
+        dashpanel.setBackground(navcol);
+    }//GEN-LAST:event_dashpanelMouseEntered
+
+    private void dashpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_dashpanelMouseExited
+        dashpanel.setBackground(navcolor);
+    }//GEN-LAST:event_dashpanelMouseExited
+
+    private void salespanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_salespanelMouseClicked
+        productDash pd = new productDash();
+        pd.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_salespanelMouseClicked
+
+    private void salespanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_salespanelMouseEntered
+        salespanel.setBackground(navcol);
+    }//GEN-LAST:event_salespanelMouseEntered
+
+    private void salespanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_salespanelMouseExited
+        salespanel.setBackground(navcolor);
+    }//GEN-LAST:event_salespanelMouseExited
+
+    private void orderpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_orderpanelMouseClicked
+        order or = new order();
+        or.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_orderpanelMouseClicked
+
+    private void orderpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_orderpanelMouseEntered
+        orderpanel.setBackground(navcol);
+    }//GEN-LAST:event_orderpanelMouseEntered
+
+    private void orderpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_orderpanelMouseExited
+        orderpanel.setBackground(navcolor);
+    }//GEN-LAST:event_orderpanelMouseExited
+
+    private void reportpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_reportpanelMouseClicked
+        reportDashboard rd = new reportDashboard();
+        rd.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_reportpanelMouseClicked
+
+    private void reportpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_reportpanelMouseEntered
+        reportpanel.setBackground(navcol);
+    }//GEN-LAST:event_reportpanelMouseEntered
+
+    private void reportpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_reportpanelMouseExited
+        reportpanel.setBackground(navcolor);
+    }//GEN-LAST:event_reportpanelMouseExited
+
+    private void customerpanelMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_customerpanelMouseClicked
+        customer cus = new customer();
+        cus.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_customerpanelMouseClicked
+
+    private void customerpanelMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_customerpanelMouseEntered
+        customerpanel.setBackground(navcol);
+    }//GEN-LAST:event_customerpanelMouseEntered
+
+    private void customerpanelMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_customerpanelMouseExited
+        customerpanel.setBackground(navcolor);
+    }//GEN-LAST:event_customerpanelMouseExited
+
+    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
+        adminAccount aa = new adminAccount();
+        aa.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_jLabel2MouseClicked
+
+    private void logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_logoutMouseClicked
+        int confirm = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?", "Log Out", JOptionPane.YES_NO_OPTION);
+
+        if (confirm == JOptionPane.YES_OPTION) {
+            session.getInstance().logout();
+            loginForm lf = new loginForm();
+            lf.setVisible(true);
+            this.dispose();
+        }
+    }//GEN-LAST:event_logoutMouseClicked
+
+    private void account2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_account2MouseClicked
+        session ses = session.getInstance();
+
+        if (!ses.isLoggedIn()) {
+            loginForm lf = new loginForm();
+            lf.setLocationRelativeTo(null);
+            lf.setVisible(true);
+            this.dispose();
+            return;
+        }
+
+        String type = ses.getUserType();
+
+        if (type != null) {
+
+            switch (type.toLowerCase()) {
+
+                case "admin":
+                    adminDashboard ad = new adminDashboard();
+                    ad.setLocationRelativeTo(null);
+                    ad.setVisible(true);
+                    break;
+
+                case "customer":
+                    customerDashboard cd = new customerDashboard();
+                    cd.setLocationRelativeTo(null);
+                    cd.setVisible(true);
+                    break;
+
+                default:
+                    new loginForm().setVisible(true);
+                    break;
+            }
+
+            this.dispose();
+        }
+    }//GEN-LAST:event_account2MouseClicked
+
+    private void homepanel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_homepanel2MouseClicked
+        landingform lf = new landingform();
+        lf.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_homepanel2MouseClicked
+
+    private void homepanel2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_homepanel2MouseEntered
+        homepanel2.setBackground(navcol);
+    }//GEN-LAST:event_homepanel2MouseEntered
+
+    private void homepanel2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_homepanel2MouseExited
+        homepanel2.setBackground(bodycol);
+    }//GEN-LAST:event_homepanel2MouseExited
+
+    private void shoppanel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_shoppanel2MouseClicked
+        new shop().setVisible(false);
+        this.dispose();
+    }//GEN-LAST:event_shoppanel2MouseClicked
+
+    private void shoppanel2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_shoppanel2MouseEntered
+        shoppanel2.setBackground(navcol);
+    }//GEN-LAST:event_shoppanel2MouseEntered
+
+    private void shoppanel2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_shoppanel2MouseExited
+        shoppanel2.setBackground(bodycol);
+    }//GEN-LAST:event_shoppanel2MouseExited
+
+    private void faqpanel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_faqpanel2MouseClicked
+        faqsDashboard fq = new faqsDashboard();
+        fq.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_faqpanel2MouseClicked
+
+    private void faqpanel2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_faqpanel2MouseEntered
+        faqpanel2.setBackground(navcol);
+    }//GEN-LAST:event_faqpanel2MouseEntered
+
+    private void faqpanel2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_faqpanel2MouseExited
+        faqpanel2.setBackground(bodycol);
+    }//GEN-LAST:event_faqpanel2MouseExited
+
+    private void aboutpanel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_aboutpanel2MouseClicked
+        about abt = new about();
+        abt.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_aboutpanel2MouseClicked
+
+    private void aboutpanel2MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_aboutpanel2MouseEntered
+        aboutpanel2.setBackground(navcol);
+    }//GEN-LAST:event_aboutpanel2MouseEntered
+
+    private void aboutpanel2MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_aboutpanel2MouseExited
+        aboutpanel2.setBackground(bodycol);
+    }//GEN-LAST:event_aboutpanel2MouseExited
 
     /**
      * @param args the command line arguments
@@ -260,40 +914,62 @@ public class userTable extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new userTable().setVisible(true);
+                new userTable().setVisible(false);
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel add;
-    private javax.swing.JLabel customer;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel aboutpanel2;
+    private javax.swing.JLabel account2;
+    private javax.swing.JLabel add1;
+    private javax.swing.JPanel addpanel;
+    private javax.swing.JLabel caption2;
+    private javax.swing.JLabel customerlabel;
+    private javax.swing.JPanel customerpanel;
+    private javax.swing.JLabel dashlabel;
+    private javax.swing.JPanel dashpanel;
+    private javax.swing.JLabel delete;
+    private javax.swing.JPanel deletepanel;
+    private javax.swing.JLabel edit;
+    private javax.swing.JPanel editpanel;
+    private javax.swing.JPanel faqpanel2;
+    private javax.swing.JLabel faqs4;
+    private javax.swing.JLabel faqs5;
+    private javax.swing.JLabel home2;
+    private javax.swing.JPanel homepanel2;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel14;
-    private javax.swing.JPanel jPanel16;
-    private javax.swing.JPanel jPanel17;
-    private javax.swing.JPanel jPanel18;
-    private javax.swing.JPanel jPanel19;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel21;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel order;
+    private javax.swing.JPanel logout;
+    private javax.swing.JPanel navpanel;
+    private javax.swing.JPanel navpanel3;
+    private javax.swing.JLabel orderlabel;
+    private javax.swing.JPanel orderpanel;
+    private javax.swing.JLabel prodlabel;
     private javax.swing.JLabel refresh;
-    private javax.swing.JLabel report;
-    private javax.swing.JLabel report1;
-    private javax.swing.JLabel so;
-    private javax.swing.JLabel so2;
-    private javax.swing.JLabel to;
-    private javax.swing.JLabel update;
-    private javax.swing.JLabel update3;
-    private javax.swing.JLabel update4;
-    private javax.swing.JLabel update6;
+    private javax.swing.JPanel refreshpanel;
+    private javax.swing.JLabel reportlabel;
+    private javax.swing.JPanel reportpanel;
+    private javax.swing.JPanel salespanel;
+    private javax.swing.JTextField search;
+    private javax.swing.JLabel search1;
+    private javax.swing.JPanel searchpanel;
+    private javax.swing.JLabel shop2;
+    private javax.swing.JPanel shoppanel2;
     private javax.swing.JTable user;
+    private javax.swing.JLabel userlabel;
+    private javax.swing.JPanel userpanel;
+    private javax.swing.JLabel usn12;
     // End of variables declaration//GEN-END:variables
 }
